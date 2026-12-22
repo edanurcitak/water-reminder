@@ -1,3 +1,51 @@
 <resources>
     <string name="app_name">WaterReminder</string>
+
+    <!-- Genel -->
+    <string name="amount_ml">%1$d ml</string>
+    <string name="action_cancel">İptal</string>
+    <string name="action_save">Kaydet</string>
+    <string name="action_add">Ekle</string>
+    <string name="action_delete">Sil</string>
+    <string name="action_settings">Ayarlar</string>
+
+    <!-- Günlük özet -->
+    <string name="summary_title">Günlük Özet</string>
+    <string name="summary_total">Toplam: %1$d / %2$d ml</string>
+    <string name="summary_remaining">Kalan: %1$d ml</string>
+    <string name="summary_progress">İlerleme: %%%1$d</string>
+    <string name="summary_goal_reached">Tebrikler! Günlük hedefinize ulaştınız.</string>
+
+    <!-- Hatırlatma -->
+    <string name="reminder_title">Hatırlatma</string>
+    <string name="reminder_interval">Aralık: %1$d dakika</string>
+    <string name="reminder_next">Sonraki hatırlatma: %1$s</string>
+    <string name="reminder_due">Su içme zamanı geldi.</string>
+    <string name="reminder_not_due">Henüz su içme zamanı gelmedi.</string>
+    <string name="reminder_check">Kontrol et</string>
+
+    <!-- Bugünkü kayıtlar -->
+    <string name="entries_title">Bugünkü Kayıtlar</string>
+    <string name="entries_empty">Bugün henüz kayıt yok.</string>
+    <string name="add_water_fab">Su ekle</string>
+
+    <!-- Kayıt ekleme diyaloğu -->
+    <string name="add_water_title">Su Kaydı Ekle</string>
+    <string name="add_water_amount_label">Miktar (ml)</string>
+
+    <!-- Ayarlar diyaloğu -->
+    <string name="settings_title">Hedef ve Hatırlatma</string>
+    <string name="settings_goal_label">Günlük hedef (ml)</string>
+    <string name="settings_interval_label">Hatırlatma aralığı (dakika)</string>
+
+    <!-- Giriş hataları -->
+    <string name="error_not_a_number">Lütfen geçerli bir sayı girin.</string>
+    <string name="error_non_positive">Değer sıfırdan büyük olmalıdır.</string>
+
+    <!-- Snackbar mesajları -->
+    <string name="message_water_added">%1$d ml eklendi.</string>
+    <string name="message_goal_reached">Tebrikler! Günlük hedefinize ulaştınız.</string>
+    <string name="message_entry_removed">Kayıt silindi.</string>
+    <string name="message_entry_not_found">Kayıt bulunamadı.</string>
+    <string name="message_settings_updated">Ayarlar güncellendi.</string>
 </resources>
