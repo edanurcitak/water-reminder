@@ -43,6 +43,7 @@ import com.turkcell.waterreminder.R
 import com.turkcell.waterreminder.domain.model.WaterEntry
 import com.turkcell.waterreminder.ui.theme.WaterReminderTheme
 import kotlinx.coroutines.delay
+import java.time.Duration
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
@@ -71,12 +72,14 @@ fun HomeRoute(viewModel: HomeViewModel = viewModel()) {
         }
     }
 
-    // Bölüm 7 / 6 - Ekran görünürken dakikada bir sessiz kontrol. Ekrana dönüldüğünde hemen çalışır.
-    LaunchedEffect(viewModel, lifecycleOwner) {
+    // Bölüm 7 / 6 - Ekran görünürken sessiz kontrol. Ekrana dönüldüğünde hemen çalışır.
+    // Sonraki kontrol, hatırlatma anına (en geç 60 sn sonraya) zamanlanır. Hatırlatma anı
+    // değiştiğinde (kayıt ekleme/silme, ayar güncelleme) anahtar değişir ve zamanlayıcı yeniden kurulur.
+    LaunchedEffect(viewModel, lifecycleOwner, state.nextReminder) {
         lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
             while (true) {
                 viewModel.onIntent(HomeIntent.Tick)
-                delay(TICK_INTERVAL_MS)
+                delay(nextTickDelayMs(viewModel.state.value.nextReminder, LocalDateTime.now()))
             }
         }
     }
@@ -237,6 +240,19 @@ private fun EntryRow(entry: WaterEntry, onDelete: () -> Unit) {
             Text(stringResource(R.string.action_delete))
         }
     }
+}
+
+/**
+ * Bir sonraki sessiz kontrole kadar beklenecek süre.
+ *
+ * Hatırlatma anı gelecekte ve 60 sn'den yakınsa tam o ana kadar beklenir; aksi halde
+ * (uzak gelecek veya zamanı zaten gelmiş) 60 sn beklenir. `delay` erken uyanmadığı için
+ * uyanıldığında `isDue` kontrolü kesin olarak true döner.
+ */
+private fun nextTickDelayMs(nextReminder: LocalDateTime?, now: LocalDateTime): Long {
+    val untilReminderMs = nextReminder?.let { Duration.between(now, it).toMillis() }
+        ?: return TICK_INTERVAL_MS
+    return if (untilReminderMs in 1 until TICK_INTERVAL_MS) untilReminderMs else TICK_INTERVAL_MS
 }
 
 /** Bugünse yalnızca saat, farklı bir günse tarih ve saat gösterilir. */
